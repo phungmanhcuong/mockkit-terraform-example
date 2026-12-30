@@ -16,7 +16,7 @@ dev = [
 package = false
 
 [tool.pytest.ini_options]
-testpaths = ["test_examples.py", "06-with-pytest"]
+testpaths = ["test_docs.py", "test_examples.py", "06-with-pytest"]
 addopts = "-ra --strict-markers --strict-config --import-mode=importlib"
 pythonpath = ["06-with-pytest"]
 

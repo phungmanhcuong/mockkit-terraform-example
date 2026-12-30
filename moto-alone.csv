@@ -1,0 +1,16 @@
+example,version,moto alone
+01-topic-and-queues,1-filter-looks-elsewhere,"fails, right reason"
+01-topic-and-queues,2-queue-allows-another-topic,passes
+01-topic-and-queues,good,passes
+02-bucket-with-own-key,1-s3-may-not-use-the-key,passes
+02-bucket-with-own-key,2-key-of-aws,"fails, right reason"
+02-bucket-with-own-key,good,passes
+03-rename-keeps-the-data,1-no-moved-block,does not finish
+03-rename-keeps-the-data,2-key-renamed,"fails, right reason"
+03-rename-keeps-the-data,good,passes
+04-servers,1-other-processor,fails
+04-servers,2-extra-disk,"fails, right reason"
+04-servers,good,fails
+05-order-workflow,1-error-name-misspelled,does not finish
+05-order-workflow,2-role-may-only-read,does not finish
+05-order-workflow,good,does not finish
