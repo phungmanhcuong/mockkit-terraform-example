@@ -1,0 +1,13 @@
+# AWS cannot limit this read to some names
+# expect: refused: ecs:DescribeTaskDefinition on *
+--- runner-policy.json
++++ runner-policy.json
+@@ -21,7 +21,7 @@
+         "ecs:DeregisterTaskDefinition",
+         "ecs:DescribeTaskDefinition"
+       ],
+-      "Resource": "*"
++      "Resource": "arn:aws:ecs:us-east-1:111122223333:task-definition/shop-*"
+     },
+     {
+       "Effect": "Allow",

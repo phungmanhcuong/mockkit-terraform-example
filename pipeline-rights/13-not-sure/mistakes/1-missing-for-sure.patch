@@ -1,0 +1,12 @@
+# No statement allows it, whatever the tags are
+# expect: refused: logs:ListTagsForResource on arn:aws:logs:us-east-1:111122223333:log-group:shop-orders
+--- runner-policy.json
++++ runner-policy.json
+@@ -23,7 +23,6 @@
+       "Effect": "Allow",
+       "Action": [
+         "logs:DeleteLogGroup",
+-        "logs:ListTagsForResource",
+         "logs:PutRetentionPolicy"
+       ],
+       "Resource": "arn:aws:logs:us-east-1:111122223333:log-group:shop-*",

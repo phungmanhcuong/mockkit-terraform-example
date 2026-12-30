@@ -1,0 +1,11 @@
+# `Shop` is not `shop`
+# expect: refused: sns:CreateTopic on arn:aws:sns:us-east-1:111122223333:shop-orders
+--- main.tf
++++ main.tf
+@@ -13,5 +13,5 @@
+ 
+ resource "aws_sns_topic" "orders" {
+   name = var.name
+-  tags = { team = "shop" }
++  tags = { team = "Shop" }
+ }

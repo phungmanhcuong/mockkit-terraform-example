@@ -1,0 +1,14 @@
+# The company has not approved SNS
+# expect: refused: sns:CreateTopic on arn:aws:sns:us-east-1:111122223333:shop-orders
+--- runner-boundary.json
++++ runner-boundary.json
+@@ -5,8 +5,7 @@
+       "Effect": "Allow",
+       "Action": [
+         "dynamodb:*",
+-        "s3:*",
+-        "sns:*"
++        "s3:*"
+       ],
+       "Resource": "*"
+     }

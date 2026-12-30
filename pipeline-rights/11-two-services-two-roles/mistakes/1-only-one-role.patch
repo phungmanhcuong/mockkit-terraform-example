@@ -1,0 +1,16 @@
+# The role of the clock is not on the list
+# expect: refused: iam:PassRole on arn:aws:iam::111122223333:role/shop-clock
+--- runner-policy.json
++++ runner-policy.json
+@@ -33,10 +33,7 @@
+     {
+       "Effect": "Allow",
+       "Action": "iam:PassRole",
+-      "Resource": [
+-        "arn:aws:iam::111122223333:role/shop-workflow",
+-        "arn:aws:iam::111122223333:role/shop-clock"
+-      ],
++      "Resource": "arn:aws:iam::111122223333:role/shop-workflow",
+       "Condition": {
+         "StringEquals": {
+           "iam:PassedToService": [

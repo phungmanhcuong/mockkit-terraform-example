@@ -1,0 +1,28 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "sns:CreateTopic",
+        "sns:TagResource"
+      ],
+      "Resource": "arn:aws:sns:us-east-1:111122223333:shop-*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/team": "shop"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "sns:DeleteTopic",
+        "sns:GetTopicAttributes",
+        "sns:ListTagsForResource",
+        "sns:SetTopicAttributes"
+      ],
+      "Resource": "arn:aws:sns:us-east-1:111122223333:shop-*"
+    }
+  ]
+}

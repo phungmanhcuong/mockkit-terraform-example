@@ -1,0 +1,13 @@
+# The policy is for Ireland, the module runs in Virginia
+# expect: refused: logs:CreateLogGroup on arn:aws:logs:us-east-1:111122223333:log-group:shop-orders-a
+--- runner-policy.json
++++ runner-policy.json
+@@ -9,7 +9,7 @@
+         "logs:ListTagsForResource",
+         "logs:PutRetentionPolicy"
+       ],
+-      "Resource": "arn:aws:logs:us-east-1:111122223333:log-group:shop-*"
++      "Resource": "arn:aws:logs:eu-west-1:111122223333:log-group:shop-*"
+     },
+     {
+       "Effect": "Allow",

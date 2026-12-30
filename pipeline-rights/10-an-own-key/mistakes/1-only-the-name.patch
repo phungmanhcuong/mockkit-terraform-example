@@ -1,0 +1,16 @@
+# A name for a key needs the right on the name and on the key
+# expect: refused: kms:CreateAlias on arn:aws:kms:us-east-1:111122223333:key/
+--- runner-policy.json
++++ runner-policy.json
+@@ -27,10 +27,7 @@
+         "kms:CreateAlias",
+         "kms:DeleteAlias"
+       ],
+-      "Resource": [
+-        "arn:aws:kms:us-east-1:111122223333:alias/shop-*",
+-        "arn:aws:kms:us-east-1:111122223333:key/*"
+-      ]
++      "Resource": "arn:aws:kms:us-east-1:111122223333:alias/shop-*"
+     }
+   ]
+ }

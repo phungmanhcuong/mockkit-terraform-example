@@ -1,0 +1,11 @@
+# The module takes a policy that allows everything
+# expect: refused: iam:AttachRolePolicy on arn:aws:iam::111122223333:role/shop-app
+--- main.tf
++++ main.tf
+@@ -25,5 +25,5 @@
+ 
+ resource "aws_iam_role_policy_attachment" "app" {
+   role       = aws_iam_role.app.name
+-  policy_arn = var.policy_arn
++  policy_arn = "arn:aws:iam::aws:policy/AdministratorAccess"
+ }

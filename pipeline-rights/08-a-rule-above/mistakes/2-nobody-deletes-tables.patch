@@ -1,0 +1,16 @@
+# The company forbids to delete tables
+# expect: refused: dynamodb:DeleteTable on arn:aws:dynamodb:us-east-1:111122223333:table/shop-orders
+--- runner-boundary.json
++++ runner-boundary.json
+@@ -9,6 +9,11 @@
+         "sns:*"
+       ],
+       "Resource": "*"
++    },
++    {
++      "Effect": "Deny",
++      "Action": "dynamodb:DeleteTable",
++      "Resource": "*"
+     }
+   ]
+ }

@@ -1,0 +1,19 @@
+# A name in the console is a tag, and tags need their own right
+# expect: refused: ec2:CreateTags on arn:aws:ec2:us-east-1:111122223333:vpc/*
+--- runner-policy.json
++++ runner-policy.json
+@@ -51,14 +51,6 @@
+         "ec2:RevokeSecurityGroupEgress"
+       ],
+       "Resource": "arn:aws:ec2:us-east-1:111122223333:security-group/*"
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": "ec2:CreateTags",
+-      "Resource": [
+-        "arn:aws:ec2:us-east-1:111122223333:subnet/*",
+-        "arn:aws:ec2:us-east-1:111122223333:vpc/*"
+-      ]
+     }
+   ]
+ }

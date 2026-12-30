@@ -12,8 +12,10 @@ from pathlib import Path
 import pytest
 
 HERE = Path(__file__).parent
-PAGES = [*sorted(HERE.glob("*.md")), *sorted(HERE.glob("0*/README.md"))]
+RIGHTS = HERE / "pipeline-rights"
+PAGES = [*sorted(HERE.glob("*.md")), *sorted(HERE.glob("0*/README.md")), *sorted(RIGHTS.glob("**/README.md"))]
 MISTAKES = sorted(HERE.glob("0*/mistakes/*.patch"))
+MISTAKES_OF_RIGHTS = sorted(RIGHTS.glob("[01]*/mistakes/*.patch"))
 
 
 def moto_table() -> str:
@@ -78,9 +80,15 @@ def test_every_example_has_a_page_and_a_row():
     readme = (HERE / "README.md").read_text()
     for folder in sorted(HERE.glob("0*/")):
         assert (folder / "README.md").exists() and f"({folder.name}/README.md)" in readme, folder.name
+    folders, readme = sorted(RIGHTS.glob("[01]*/")), (RIGHTS / "README.md").read_text()
+    for folder in folders:
+        count = len(list(folder.glob("mistakes/*.patch")))
+        row = next((x for x in readme.splitlines() if f"({folder.name}/README.md)" in x), "")
+        assert (folder / "README.md").exists() and row.endswith(f"| {count} |"), folder.name
+    assert f"These {len(folders)}\n" in readme and f"[{len(folders)} more examples]" in (HERE / "README.md").read_text()
 
 
-@pytest.mark.parametrize("mistake", MISTAKES, ids=name)
+@pytest.mark.parametrize("mistake", MISTAKES + MISTAKES_OF_RIGHTS, ids=name)
 def test_every_mistake_is_on_its_page_with_the_real_words(mistake):
     page = (mistake.parent.parent / "README.md").read_text()
     row = next((x for x in page.splitlines() if f"(mistakes/{mistake.name})" in x), "")

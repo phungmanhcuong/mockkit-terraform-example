@@ -1,0 +1,13 @@
+# The policy names the files in the bucket, not the bucket
+# expect: refused: s3:CreateBucket on arn:aws:s3:::shop-files
+--- runner-policy.json
++++ runner-policy.json
+@@ -24,7 +24,7 @@
+         "s3:PutBucketPublicAccessBlock",
+         "s3:PutBucketVersioning"
+       ],
+-      "Resource": "arn:aws:s3:::shop-*"
++      "Resource": "arn:aws:s3:::shop-*/*"
+     }
+   ]
+ }

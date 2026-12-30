@@ -1,0 +1,12 @@
+# Terraform wants to see whether the key is renewed
+# expect: refused: kms:GetKeyRotationStatus on arn:aws:kms:us-east-1:111122223333:key/
+--- runner-policy.json
++++ runner-policy.json
+@@ -15,7 +15,6 @@
+         "kms:DescribeKey",
+         "kms:EnableKeyRotation",
+         "kms:GetKeyPolicy",
+-        "kms:GetKeyRotationStatus",
+         "kms:ListResourceTags",
+         "kms:ScheduleKeyDeletion"
+       ],

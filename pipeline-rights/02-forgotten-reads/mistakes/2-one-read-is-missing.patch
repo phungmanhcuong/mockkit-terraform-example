@@ -1,0 +1,12 @@
+# Terraform reads a setting that the module does not even mention
+# expect: refused: s3:GetEncryptionConfiguration on arn:aws:s3:::shop-files
+--- runner-policy.json
++++ runner-policy.json
+@@ -16,7 +16,6 @@
+         "s3:GetBucketRequestPayment",
+         "s3:GetBucketVersioning",
+         "s3:GetBucketWebsite",
+-        "s3:GetEncryptionConfiguration",
+         "s3:GetLifecycleConfiguration",
+         "s3:GetReplicationConfiguration",
+         "s3:ListBucket",

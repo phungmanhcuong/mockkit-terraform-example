@@ -1,0 +1,13 @@
+# EC2 cannot limit a list to some networks
+# expect: refused: ec2:DescribeVpcs on *
+--- runner-policy.json
++++ runner-policy.json
+@@ -11,7 +11,7 @@
+         "ec2:DescribeSubnets",
+         "ec2:DescribeVpcs"
+       ],
+-      "Resource": "*"
++      "Resource": "arn:aws:ec2:us-east-1:111122223333:*"
+     },
+     {
+       "Effect": "Allow",

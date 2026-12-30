@@ -1,0 +1,12 @@
+# Creating works, removing does not
+# expect: refused: s3:DeleteBucket on arn:aws:s3:::shop-files
+--- runner-policy.json
++++ runner-policy.json
+@@ -5,7 +5,6 @@
+       "Effect": "Allow",
+       "Action": [
+         "s3:CreateBucket",
+-        "s3:DeleteBucket",
+         "s3:GetAccelerateConfiguration",
+         "s3:GetBucketAcl",
+         "s3:GetBucketCORS",

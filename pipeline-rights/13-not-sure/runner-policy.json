@@ -1,0 +1,37 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogGroup",
+        "logs:TagResource"
+      ],
+      "Resource": "arn:aws:logs:us-east-1:111122223333:log-group:shop-*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/team": "shop"
+        }
+      }
+    },
+    {
+      "Effect": "Allow",
+      "Action": "logs:DescribeLogGroups",
+      "Resource": "*"
+    },
+    {
+      "Effect": "Allow",
+      "Action": [
+        "logs:DeleteLogGroup",
+        "logs:ListTagsForResource",
+        "logs:PutRetentionPolicy"
+      ],
+      "Resource": "arn:aws:logs:us-east-1:111122223333:log-group:shop-*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/team": "shop"
+        }
+      }
+    }
+  ]
+}

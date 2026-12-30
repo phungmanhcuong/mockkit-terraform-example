@@ -1,0 +1,12 @@
+# The next release switches a backup on
+# expect: refused: dynamodb:UpdateContinuousBackups on arn:aws:dynamodb:us-east-1:111122223333:table/shop-sessions
+--- runner-policy.json
++++ runner-policy.json
+@@ -10,7 +10,6 @@
+         "dynamodb:DescribeTable",
+         "dynamodb:DescribeTimeToLive",
+         "dynamodb:ListTagsOfResource",
+-        "dynamodb:UpdateContinuousBackups",
+         "dynamodb:UpdateTimeToLive"
+       ],
+       "Resource": "arn:aws:dynamodb:us-east-1:111122223333:table/shop-*"

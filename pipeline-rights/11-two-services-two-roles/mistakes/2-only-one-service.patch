@@ -1,0 +1,16 @@
+# Roles may be handed to Step Functions only
+# expect: refused: iam:PassRole on arn:aws:iam::111122223333:role/shop-clock
+--- runner-policy.json
++++ runner-policy.json
+@@ -39,10 +39,7 @@
+       ],
+       "Condition": {
+         "StringEquals": {
+-          "iam:PassedToService": [
+-            "states.amazonaws.com",
+-            "events.amazonaws.com"
+-          ]
++          "iam:PassedToService": "states.amazonaws.com"
+         }
+       }
+     }

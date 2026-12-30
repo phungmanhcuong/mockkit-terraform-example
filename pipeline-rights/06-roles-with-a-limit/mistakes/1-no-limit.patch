@@ -1,0 +1,12 @@
+# The module forgets the limit
+# expect: refused: iam:CreateRole on arn:aws:iam::111122223333:role/shop-app
+--- main.tf
++++ main.tf
+@@ -15,7 +15,6 @@
+ 
+ resource "aws_iam_role" "app" {
+   name                 = var.name
+-  permissions_boundary = var.limit_arn
+ 
+   assume_role_policy = jsonencode({
+     Version   = "2012-10-17"

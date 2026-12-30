@@ -1,0 +1,10 @@
+# The module forgets the tag
+# expect: refused: sns:CreateTopic on arn:aws:sns:us-east-1:111122223333:shop-orders
+--- main.tf
++++ main.tf
+@@ -13,5 +13,4 @@
+ 
+ resource "aws_sns_topic" "orders" {
+   name = var.name
+-  tags = { team = "shop" }
+ }

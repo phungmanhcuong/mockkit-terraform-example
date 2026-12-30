@@ -1,0 +1,21 @@
+# The right to hand over the role is missing
+# expect: refused: iam:PassRole on arn:aws:iam::111122223333:role/shop-app
+--- runner-policy.json
++++ runner-policy.json
+@@ -11,16 +11,6 @@
+         "lambda:ListVersionsByFunction"
+       ],
+       "Resource": "arn:aws:lambda:us-east-1:111122223333:function:shop-*"
+-    },
+-    {
+-      "Effect": "Allow",
+-      "Action": "iam:PassRole",
+-      "Resource": "arn:aws:iam::111122223333:role/shop-app",
+-      "Condition": {
+-        "StringEquals": {
+-          "iam:PassedToService": "lambda.amazonaws.com"
+-        }
+-      }
+     }
+   ]
+ }

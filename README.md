@@ -2,7 +2,7 @@
 
 [![tests](https://github.com/phungmanhcuong/mockkit-terraform-example/actions/workflows/tests.yml/badge.svg)](https://github.com/phungmanhcuong/mockkit-terraform-example/actions/workflows/tests.yml)
 
-Six small Terraform modules that show how to use
+Small Terraform modules that show how to use
 [mockkit-terraform](https://github.com/phungmanhcuong/mockkit-terraform), an AWS on your computer for `terraform test`. No AWS
 account, no cost. Each test **uses** what Terraform made: it sends a message, stores a file, ends a server.
 
@@ -25,6 +25,9 @@ flowchart LR
 | [04 servers](04-servers/README.md) | Do two servers run, and is a dead one replaced? | The size has another processor; an extra disk |
 | [05 order workflow](05-order-workflow/README.md) | What happens to the second order for the last lamp? | A misspelled error name; the role may only read |
 | [06 with pytest](06-with-pytest/README.md) | Does the real program work with what Terraform made? | |
+
+**May my pipeline do this?** [13 more examples](pipeline-rights/README.md) for the role of a CI runner that lacks a right: a role
+that may not be handed over, a forgotten read, a missing tag, a rule of the company. Each with its policy and its mistakes.
 
 ## Your first test
 
@@ -114,8 +117,9 @@ This one is real: a module passed all checks without AWS, and then on AWS nobody
 ## Run the checks
 
 ```bash
-uv run pytest -n 4                                  # every example, every mistake: 2 to 3 minutes
+uv run pytest -n 4                                  # every example, every mistake: about 5 minutes
 uv run pytest -n 4 -k 01                            # one example
+uv run pytest -n 4 test_pipeline_rights.py          # only the rights of a pipeline
 uv run pytest test_docs.py                          # only the documents
 uv run ruff check . && terraform fmt -check -recursive
 ```
@@ -133,11 +137,13 @@ uv run ruff check . && terraform fmt -check -recursive
 | A network that must exist first | [`04-servers/tests/network`](04-servers/tests/network/main.tf) |
 | Something breaks: a server ends | [04](04-servers/README.md) |
 | A workflow that really changes a table | [05](05-order-workflow/README.md) |
+| **A missing right of the CI role**, found before AWS says no | [pipeline-rights](pipeline-rights/README.md) |
+| Which rights a module needs, written down by a program | [`needed.py`](pipeline-rights/needed.py) |
 | **Your Python program on what Terraform made** (`aws_mock`) | [06](06-with-pytest/README.md) |
 
 The examples themselves have not been on real AWS. The mock under them was compared with
 [159 recordings of real AWS](https://github.com/phungmanhcuong/mockkit-terraform/blob/main/docs/evidence.md).
-What it cannot do, such as checking the rights of your pipeline:
+What it cannot do:
 [limits](https://github.com/phungmanhcuong/mockkit-terraform/blob/main/docs/limits.md).
 
 ## Contributing

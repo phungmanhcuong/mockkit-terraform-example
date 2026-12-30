@@ -1,0 +1,14 @@
+# A tag is demanded, but setting one is not allowed
+# expect: refused: sns:TagResource on arn:aws:sns:us-east-1:111122223333:shop-orders
+--- runner-policy.json
++++ runner-policy.json
+@@ -4,8 +4,7 @@
+     {
+       "Effect": "Allow",
+       "Action": [
+-        "sns:CreateTopic",
+-        "sns:TagResource"
++        "sns:CreateTopic"
+       ],
+       "Resource": "arn:aws:sns:us-east-1:111122223333:shop-*",
+       "Condition": {

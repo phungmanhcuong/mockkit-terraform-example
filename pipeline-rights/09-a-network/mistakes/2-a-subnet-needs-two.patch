@@ -1,0 +1,16 @@
+# A subnet is made in a network: both need the right
+# expect: refused: ec2:CreateSubnet on arn:aws:ec2:us-east-1:111122223333:vpc/vpc-
+--- runner-policy.json
++++ runner-policy.json
+@@ -25,10 +25,7 @@
+     {
+       "Effect": "Allow",
+       "Action": "ec2:CreateSubnet",
+-      "Resource": [
+-        "arn:aws:ec2:us-east-1:111122223333:subnet/*",
+-        "arn:aws:ec2:us-east-1:111122223333:vpc/*"
+-      ]
++      "Resource": "arn:aws:ec2:us-east-1:111122223333:subnet/*"
+     },
+     {
+       "Effect": "Allow",

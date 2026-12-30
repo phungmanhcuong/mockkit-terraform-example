@@ -1,0 +1,14 @@
+# The next release sets a time to live
+# expect: refused: dynamodb:UpdateTimeToLive on arn:aws:dynamodb:us-east-1:111122223333:table/shop-sessions
+--- runner-policy.json
++++ runner-policy.json
+@@ -10,8 +10,7 @@
+         "dynamodb:DescribeTable",
+         "dynamodb:DescribeTimeToLive",
+         "dynamodb:ListTagsOfResource",
+-        "dynamodb:UpdateContinuousBackups",
+-        "dynamodb:UpdateTimeToLive"
++        "dynamodb:UpdateContinuousBackups"
+       ],
+       "Resource": "arn:aws:dynamodb:us-east-1:111122223333:table/shop-*"
+     }

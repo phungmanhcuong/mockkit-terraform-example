@@ -1,0 +1,13 @@
+# A list is about everything, so a policy with names does not allow it
+# expect: refused: logs:DescribeLogGroups on *
+--- runner-policy.json
++++ runner-policy.json
+@@ -14,7 +14,7 @@
+     {
+       "Effect": "Allow",
+       "Action": "logs:DescribeLogGroups",
+-      "Resource": "*"
++      "Resource": "arn:aws:logs:us-east-1:111122223333:log-group:shop-*"
+     }
+   ]
+ }

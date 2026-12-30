@@ -1,0 +1,13 @@
+# The role may be handed to servers, not to Lambda
+# expect: refused: iam:PassRole on arn:aws:iam::111122223333:role/shop-app
+--- runner-policy.json
++++ runner-policy.json
+@@ -18,7 +18,7 @@
+       "Resource": "arn:aws:iam::111122223333:role/shop-app",
+       "Condition": {
+         "StringEquals": {
+-          "iam:PassedToService": "lambda.amazonaws.com"
++          "iam:PassedToService": "ec2.amazonaws.com"
+         }
+       }
+     }

@@ -1,0 +1,16 @@
+# The role that starts the container is not on the list
+# expect: refused: iam:PassRole on arn:aws:iam::111122223333:role/shop-start
+--- runner-policy.json
++++ runner-policy.json
+@@ -26,10 +26,7 @@
+     {
+       "Effect": "Allow",
+       "Action": "iam:PassRole",
+-      "Resource": [
+-        "arn:aws:iam::111122223333:role/shop-start",
+-        "arn:aws:iam::111122223333:role/shop-app"
+-      ],
++      "Resource": "arn:aws:iam::111122223333:role/shop-app",
+       "Condition": {
+         "StringEquals": {
+           "iam:PassedToService": "ecs-tasks.amazonaws.com"

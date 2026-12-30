@@ -1,0 +1,12 @@
+# The module turns the name around: it no longer begins with shop-
+# expect: refused: logs:CreateLogGroup on arn:aws:logs:us-east-1:111122223333:log-group:audit-shop-orders
+--- main.tf
++++ main.tf
+@@ -17,6 +17,6 @@
+ }
+ 
+ resource "aws_cloudwatch_log_group" "audit" {
+-  name              = "${var.name}-audit"
++  name              = "audit-${var.name}"
+   retention_in_days = 365
+ }

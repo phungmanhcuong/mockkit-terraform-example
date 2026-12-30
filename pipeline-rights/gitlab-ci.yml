@@ -1,0 +1,39 @@
+# For your own project: copy it to .gitlab-ci.yml, and set RUNNER_ROLE_ARN as a protected CI variable.
+# Not run in GitLab. The programs that it starts are tested in this repository.
+stages: [test, ask]
+
+default:
+  image: python:3.13
+
+variables:
+  TERRAFORM: "1.17.3"
+
+.tools: &tools
+  - pip install --quiet uv && uv sync --locked
+  - curl -sSfO "https://releases.hashicorp.com/terraform/${TERRAFORM}/terraform_${TERRAFORM}_linux_amd64.zip"
+  - curl -sSf "https://releases.hashicorp.com/terraform/${TERRAFORM}/terraform_${TERRAFORM}_SHA256SUMS" | sha256sum --check --ignore-missing
+  - python -m zipfile -e "terraform_${TERRAFORM}_linux_amd64.zip" /usr/local/bin && chmod +x /usr/local/bin/terraform
+
+# Every merge request: no AWS login, no cost
+pipeline-rights:
+  stage: test
+  script:
+    - *tools
+    - terraform init -input=false
+    - uv run mockkit-terraform test --runner-policy runner-policy.json
+
+# Before the real apply: is the role on AWS still like the file?
+role-is-like-the-file:
+  stage: ask
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $RUNNER_ROLE_ARN
+  id_tokens:
+    AWS_TOKEN:
+      aud: https://gitlab.com
+  variables:
+    AWS_ROLE_ARN: $RUNNER_ROLE_ARN
+    AWS_WEB_IDENTITY_TOKEN_FILE: /tmp/token
+  script:
+    - pip install --quiet uv && uv sync --locked
+    - echo "$AWS_TOKEN" > /tmp/token
+    - uv run python ask_aws.py "$RUNNER_ROLE_ARN" runner-policy.json

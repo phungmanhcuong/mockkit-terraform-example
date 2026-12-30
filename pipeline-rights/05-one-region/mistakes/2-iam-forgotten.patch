@@ -1,0 +1,16 @@
+# IAM has no regions: its requests go to Virginia, and the rule forbids them
+# expect: refused: iam:CreateRole on arn:aws:iam::111122223333:role/shop-orders-reader
+--- runner-policy.json
++++ runner-policy.json
+@@ -30,10 +30,7 @@
+     },
+     {
+       "Effect": "Deny",
+-      "NotAction": [
+-        "iam:*",
+-        "sts:*"
+-      ],
++      "Action": "*",
+       "Resource": "*",
+       "Condition": {
+         "StringNotEquals": {

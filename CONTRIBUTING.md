@@ -24,6 +24,7 @@ uv run ruff check . && uv run ruff format --check . && terraform fmt -check -rec
 - **Test the outcome:** what arrived, what is stored, what runs. Not what stands in the module.
 - **Every example has mistakes.** A patch begins with two lines: what is wrong, and `# expect:` with the words that the test must say.
 - **The names come from outputs,** never written by hand.
+- **In `pipeline-rights`, the policy is the smallest one that works,** and a mistake may change the policy or the module.
 - **An example is complete in its folder:** `main.tf`, `tests`, `mistakes`, `README.md`, and a row in the [README](README.md).
 
 ## Docs
