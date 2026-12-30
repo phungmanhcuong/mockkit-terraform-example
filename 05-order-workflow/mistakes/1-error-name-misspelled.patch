@@ -1,0 +1,13 @@
+# The workflow waits for an error that does not exist.
+# expect: must be refused as sold out
+--- a/main.tf
++++ b/main.tf
+@@ -59,7 +59,7 @@
+           ConditionExpression       = "amount >= :one"
+           ExpressionAttributeValues = { ":one" = { N = "1" } }
+         }
+-        Catch = [{ ErrorEquals = ["DynamoDB.ConditionalCheckFailedException"], Next = "SoldOut" }]
++        Catch = [{ ErrorEquals = ["DynamoDB.ConditionFailed"], Next = "SoldOut" }]
+         Next  = "Done"
+       }
+       SoldOut = { Type = "Fail", Error = "SoldOut" }

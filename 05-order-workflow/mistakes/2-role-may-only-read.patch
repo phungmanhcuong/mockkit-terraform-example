@@ -1,0 +1,13 @@
+# The role of the workflow may read the stock, but not change it.
+# expect: AccessDeniedException
+--- a/main.tf
++++ b/main.tf
+@@ -37,7 +37,7 @@
+ 
+   policy = jsonencode({
+     Version   = "2012-10-17"
+-    Statement = [{ Effect = "Allow", Action = "dynamodb:UpdateItem", Resource = aws_dynamodb_table.stock.arn }]
++    Statement = [{ Effect = "Allow", Action = "dynamodb:GetItem", Resource = aws_dynamodb_table.stock.arn }]
+   })
+ }
+ 

@@ -1,0 +1,13 @@
+# The key asks for the name of the app, but S3 sends the name of the bucket. Nobody can store a file.
+# expect: kms:GenerateDataKey
+--- a/main.tf
++++ b/main.tf
+@@ -36,7 +36,7 @@
+         Principal = { AWS = data.aws_caller_identity.me.arn }
+         Action    = ["kms:Decrypt", "kms:GenerateDataKey"]
+         Resource  = "*"
+-        Condition = { StringLike = { "kms:ViaService" = "s3.*.amazonaws.com" } }
++        Condition = { StringEquals = { "kms:EncryptionContext:app" = var.name } }
+       },
+     ]
+   })

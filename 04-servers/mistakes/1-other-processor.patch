@@ -1,0 +1,13 @@
+# This size has an ARM processor, the image is for Intel.
+# expect: does not match the architecture
+--- a/main.tf
++++ b/main.tf
+@@ -15,7 +15,7 @@
+ variable "size" {
+   description = "Size of a server. Its processor must fit the image"
+   type        = string
+-  default     = "t3.micro"
++  default     = "t4g.micro"
+ }
+ 
+ data "aws_ami" "linux" {

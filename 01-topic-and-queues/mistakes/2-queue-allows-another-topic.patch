@@ -1,0 +1,13 @@
+# The policy of the queue names another topic. AWS drops the messages without a word; moto alone delivers them.
+# expect: Billing needs paid orders
+--- a/main.tf
++++ b/main.tf
+@@ -36,7 +36,7 @@
+       Action    = "sqs:SendMessage"
+       Resource  = aws_sqs_queue.this[each.key].arn
+       Principal = { Service = "sns.amazonaws.com" }
+-      Condition = { ArnEquals = { "aws:SourceArn" = aws_sns_topic.this.arn } }
++      Condition = { ArnEquals = { "aws:SourceArn" = "${aws_sns_topic.this.arn}-old" } }
+     }]
+   })
+ }

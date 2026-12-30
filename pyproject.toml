@@ -1,0 +1,27 @@
+[project]
+name = "mockkit-terraform-example"
+version = "0"
+description = "Terraform modules, tested on an AWS on your computer"
+requires-python = ">=3.10"
+
+[dependency-groups]
+dev = [
+    "mockkit-terraform @ git+https://github.com/phungmanhcuong/mockkit-terraform",
+    "pytest>=9",
+    "pytest-xdist>=3.8",
+    "ruff>=0.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["test_examples.py", "06-with-pytest"]
+addopts = "-ra --strict-markers --strict-config --import-mode=importlib"
+pythonpath = ["06-with-pytest"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]

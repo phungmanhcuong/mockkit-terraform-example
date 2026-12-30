@@ -1,0 +1,16 @@
+# The bucket forgets our key and takes the one of AWS.
+# expect: encrypted with our key
+--- a/main.tf
++++ b/main.tf
+@@ -51,10 +51,8 @@
+   bucket = aws_s3_bucket.files.id
+ 
+   rule {
+-    bucket_key_enabled = true
+     apply_server_side_encryption_by_default {
+-      sse_algorithm     = "aws:kms"
+-      kms_master_key_id = aws_kms_key.files.arn
++      sse_algorithm = "AES256"
+     }
+   }
+ }

@@ -1,0 +1,13 @@
+# The disk has the wrong name. It is an extra one, and the first disk stays readable.
+# expect: 1 encrypted, 1 readable
+--- a/main.tf
++++ b/main.tf
+@@ -39,7 +39,7 @@
+   }
+ 
+   block_device_mappings {
+-    device_name = data.aws_ami.linux.root_device_name
++    device_name = "/dev/sdb"
+     ebs {
+       volume_type = "gp3"
+       volume_size = 20

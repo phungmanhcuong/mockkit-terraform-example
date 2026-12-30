@@ -1,0 +1,13 @@
+# The filter looks at "kind", but the messages have a "type".
+# expect: Billing needs paid orders
+--- a/main.tf
++++ b/main.tf
+@@ -47,7 +47,7 @@
+   protocol             = "sqs"
+   endpoint             = aws_sqs_queue.this[each.key].arn
+   raw_message_delivery = true
+-  filter_policy        = jsonencode({ type = each.value })
++  filter_policy        = jsonencode({ kind = each.value })
+ 
+   depends_on = [aws_sqs_queue_policy.topic_may_send]
+ }
